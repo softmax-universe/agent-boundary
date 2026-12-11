@@ -91,11 +91,8 @@ def deny(reason: str) -> NoReturn:
 def wrap_argv(directory: Path | None, cwd: str) -> list[str]:
     """`nono wrap` invocation prefix for this session's generated policy.
 
-    Everything that used to be computed here — the gitdir, symlink chains, the
-    graphite addon glob, NETRC, the shell-rc and kubeconfig grants — now lives in
-    the generated policy, which the writers resolve against this machine once.
-    Shared by both enforcement tiers: if the Bash tier can reach a path, the probe
-    has to agree, or Read/Edit would report a boundary that Bash ignores.
+    Bash and file probes must use the same policy so Read and Edit report
+    the same filesystem access that Bash enforces.
     """
     if directory is None:
         deny("[gate] invalid Claude session ID")
